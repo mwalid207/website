@@ -13,8 +13,9 @@ html,body{background:#fffdf7}
 .sheet{width:300mm;height:600mm;margin:auto;position:relative;overflow:hidden;font-family:Lateef,Amiri,serif}
 .bg{position:absolute;inset:0;width:100%;height:100%}
 header{position:absolute;top:70mm;left:0;right:0;text-align:center}
-h1{display:inline-block;font-family:Kufi;font-weight:700;font-size:70pt;line-height:1.2;color:#c8952e;background:linear-gradient(180deg,#f4d685 6%,#dca73e 34%,#b47d1d 64%,#7a510f 94%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #6a440b) drop-shadow(0 0 7px rgba(255,206,100,.75)) drop-shadow(0 0 20px rgba(236,178,60,.55)) url(#ink)}
-main{position:absolute;top:130mm;left:23mm;right:23mm;bottom:82mm;display:flex;flex-direction:column;justify-content:space-between;filter:url(#ink)}
+h1{display:inline-block;font-family:Kufi;font-weight:700;font-size:70pt;line-height:1.2;color:#c8952e;background:linear-gradient(180deg,#f4d685 6%,#dca73e 34%,#b47d1d 64%,#7a510f 94%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #6a440b) drop-shadow(0 0 7px rgba(255,206,100,.75)) drop-shadow(0 0 20px rgba(236,178,60,.55))}
+main{position:absolute;top:130mm;left:23mm;right:23mm;bottom:82mm;display:flex;flex-direction:column;justify-content:space-between}
+.t{filter:url(#ink)} .t.hasgold{filter:none} .ink{filter:url(#ink)}
 .bayt{display:flex;align-items:center;justify-content:center;font-size:28pt;line-height:1.2;color:#2a1a0e}
 .s{display:block;flex:1;text-align:right;white-space:nowrap}
 .mid{flex:none;width:20mm}
@@ -129,7 +130,8 @@ document.fonts.ready.then(()=>{
   const gsp=t.querySelector('.gold'); let gs=-1,ge=-1;
   if(gsp){gs=[...t.textContent.slice(0,t.textContent.indexOf(gsp.textContent))].length; ge=gs+[...gsp.textContent].length;}
   const esc=c=>c==='<'?'&lt;':c==='&'?'&amp;':c;
-  const render=()=>{let o='';ch.forEach((c,i)=>{if(i===gs)o+='<span class="gold">';if(cnt.has(i)&&i!==gs)o+='ـ'.repeat(cnt.get(i));o+=esc(c);if(i===ge-1)o+='</span>';});t.innerHTML=o;};
+  if(gs>=0) t.classList.add('hasgold');
+  const render=()=>{let o=gs>0?'<span class="ink">':'';ch.forEach((c,i)=>{if(i===gs)o+=(gs>0?'</span>':'')+'<span class="gold">';if(cnt.has(i)&&i!==gs)o+='\u0640'.repeat(cnt.get(i));o+=esc(c);if(i===ge-1)o+='</span>'+(ge<ch.length?'<span class="ink">':'');});if(gs>=0&&ge<ch.length)o+='</span>';t.innerHTML=o;};
   const w=()=>t.getBoundingClientRect().width;
   const spaces=ch.filter(c=>c===' ').length;
   const em=parseFloat(getComputedStyle(t).fontSize), MAXGAP=0.55*em;
