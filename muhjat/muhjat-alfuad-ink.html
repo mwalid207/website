@@ -13,10 +13,10 @@ html,body{background:#fffdf7}
 .bg{position:absolute;inset:0;width:100%;height:100%}
 header{position:absolute;top:70mm;left:0;right:0;text-align:center}
 h1{font-family:Kufi;font-weight:700;font-size:70pt;line-height:1.2;color:#1f2f57;filter:url(#ink)}
-main{position:absolute;top:130mm;left:28mm;right:28mm;bottom:82mm;display:flex;flex-direction:column;justify-content:space-between;filter:url(#ink)}
+main{position:absolute;top:130mm;left:23mm;right:23mm;bottom:82mm;display:flex;flex-direction:column;justify-content:space-between;filter:url(#ink)}
 .bayt{display:flex;align-items:center;justify-content:center;font-size:28pt;line-height:1.2;color:#2a1a0e}
-.s{display:block;text-align:center;white-space:nowrap}
-.mid{flex:none;width:24mm}
+.s{display:block;flex:1;text-align:right;white-space:nowrap}
+.mid{flex:none;width:20mm}
 </style></head><body><div class="sheet">
 <svg width="0" height="0" style="position:absolute"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
@@ -92,7 +92,7 @@ main{position:absolute;top:130mm;left:28mm;right:28mm;bottom:82mm;display:flex;f
 <div class="bayt"><span class="s"><span class="t">يا ذات الزِماعِ</span></span><span class="mid"></span><span class="s"><span class="t">أليس لي نصيب من الإستماعِ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">يا ذات الحٌسنِ والعلياءِ</span></span><span class="mid"></span><span class="s"><span class="t">لكم عندي الكثير من الأشواقِ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">أيا موطني العزيز الغالي</span></span><span class="mid"></span><span class="s"><span class="t">هل ليا من مكانِ</span></span></div>
-<div class="bayt"><span class="s"><span class="t">يا مٌهجة الفؤاد ِ</span></span><span class="mid"></span><span class="s"><span class="t">يا المعينة بعد الإله على الميعادِ</span></span></div>
+<div class="bayt"><span class="s"><span class="t">يا مٌهجة الفؤادِ</span></span><span class="mid"></span><span class="s"><span class="t">يا المعينة بعد الإله على الميعادِ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">يا جفوة الوداد</span></span><span class="mid"></span><span class="s"><span class="t">كم كنتم لنا مِشداد</span></span></div>
 <div class="bayt"><span class="s"><span class="t">يا من ضركم لنا ترياقُ</span></span><span class="mid"></span><span class="s"><span class="t">مقلتي صبابةً تٌراقٌ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">يا من صبركم علينا طويلٌ</span></span><span class="mid"></span><span class="s"><span class="t">ودعمكم لنا كثيرُ</span></span></div>
@@ -110,26 +110,33 @@ main{position:absolute;top:130mm;left:28mm;right:28mm;bottom:82mm;display:flex;f
 </main>
 </div>
 <script>
-// كشيدة آلية (قاعدة الورّاق): يُمدّ كل شطر حتى يساوي أطول الأشطر
+// كل الأشطر بطولٍ واحد: كشيدة (بحدٍّ لكل موضع) ثم توزيع الباقي على المسافات بين الكلمات
 document.fonts.ready.then(()=>{
- const dual=/[بتثجحخسشصضطظعغفقكلمنهيئ]/, letter=/[\u0621-\u064A]/, har=/[\u064B-\u0652\u0670]/, alef=/[اأإآ]/;
- const ts=[...document.querySelectorAll('.t')];
- const W=Math.max(...ts.map(t=>t.getBoundingClientRect().width));
- document.querySelectorAll('.s').forEach(s=>s.style.width=W+'px');
- ts.forEach(t=>{
-  const base=t.textContent; const ch=[...base];
-  const pos=[]; // candidate insertion indexes (after letter + its harakat)
+ const dual=/[بتثجحخسشصضطظعغفقكلمنهيئ]/, letter=/[ء-ي]/, har=/[ً-ْٰ]/, alef=/[اأإآ]/;
+ const ss=[...document.querySelectorAll('.s')];
+ const W=ss[0].getBoundingClientRect().width;
+ const CAP=3;
+ document.querySelectorAll('.t').forEach(t=>{
+  t.style.display='inline-block'; t.style.whiteSpace='nowrap';
+  const ch=[...t.textContent], pos=[];
   for(let i=0;i<ch.length;i++){ if(!dual.test(ch[i])) continue; let j=i+1; while(j<ch.length&&har.test(ch[j])) j++;
     if(j<ch.length&&letter.test(ch[j])&&!(ch[i]==='ل'&&alef.test(ch[j]))) pos.push(j); }
-  if(!pos.length) return;
-  // prefer later positions in each word (classical taste): order by reverse
-  const lastPerWord=pos.filter((p,i)=>{const nx=pos[i+1]; return nx===undefined||ch.slice(p,nx).includes(' ');}); const order=lastPerWord.reverse(); const cnt=new Map(pos.map(p=>[p,0]));
-  let k=0, guard=0;
-  const render=()=>{ let o=''; ch.forEach((c,i)=>{ if(cnt.has(i)) o+='\u0640'.repeat(cnt.get(i)); o+=c; }); t.textContent=o; };
-  while(false && guard++<400){
-    const p=order[k++%order.length]; cnt.set(p,cnt.get(p)+1); render();
-    if(t.getBoundingClientRect().width > W+1){ cnt.set(p,cnt.get(p)-1); render(); break; }
+  // one site per word: its last joint
+  const sites=pos.filter((p,i)=>{const nx=pos[i+1];return nx===undefined||ch.slice(p,nx).includes(' ');}).reverse();
+  const cnt=new Map(sites.map(p=>[p,0]));
+  const render=()=>{let o='';ch.forEach((c,i)=>{if(cnt.has(i))o+='ـ'.repeat(cnt.get(i));o+=c;});t.textContent=o;};
+  const w=()=>t.getBoundingClientRect().width;
+  const spaces=ch.filter(c=>c===' ').length;
+  const em=parseFloat(getComputedStyle(t).fontSize), MAXGAP=0.55*em;
+  let k=0,g=0;
+  // kashida until the gap left per space is modest (or the half is full)
+  while(sites.length && g++<800){
+    const need=W-w(); if(need<=1) break;
+    if(spaces && need/spaces<=MAXGAP) break;
+    const p=sites[k++%sites.length]; cnt.set(p,cnt.get(p)+1); render();
+    if(w()>W){cnt.set(p,cnt.get(p)-1);render();break;}
   }
+  if(spaces && w()<W) t.style.wordSpacing=((W-w())/spaces)+'px';
  });
  document.body.dataset.ready=1;
 });
