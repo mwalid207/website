@@ -2,18 +2,20 @@
 <style>
 @font-face{font-family:Amiri;src:url(fonts/Amiri-Regular.ttf)}
 @font-face{font-family:Amiri;font-weight:700;src:url(fonts/Amiri-Bold.ttf)}
+@font-face{font-family:Ruqaa;src:url(fonts/ArefRuqaa-Regular.ttf)}
+@font-face{font-family:Ruqaa;font-weight:700;src:url(fonts/ArefRuqaa-Bold.ttf)}
 @font-face{font-family:Kufi;src:url(fonts/ReemKufi.ttf);font-weight:400 700}
 @page{size:300mm 600mm;margin:0}
 *{box-sizing:border-box;margin:0}
 html,body{background:#fffdf7}
-.sheet{width:300mm;height:600mm;margin:auto;position:relative;overflow:hidden;font-family:Amiri,serif}
+.sheet{width:300mm;height:600mm;margin:auto;position:relative;overflow:hidden;font-family:Ruqaa,Amiri,serif}
 .bg{position:absolute;inset:0;width:100%;height:100%}
 header{position:absolute;top:80mm;left:0;right:0;text-align:center}
 h1{font-family:Kufi;font-weight:700;font-size:70pt;line-height:1.2;color:#1f2f57;filter:url(#ink)}
 main{position:absolute;top:150mm;left:28mm;right:28mm;bottom:92mm;display:flex;flex-direction:column;justify-content:space-between;filter:url(#ink)}
-.bayt{display:flex;align-items:center;justify-content:center;font-size:23pt;line-height:1.32;color:#241a12}
+.bayt{display:flex;align-items:center;justify-content:center;font-size:28.5pt;line-height:1.14;color:#2a1a0e}
 .s{display:block;text-align:center;white-space:nowrap}
-.mid{flex:none;width:20mm}
+.mid{flex:none;width:24mm}
 </style></head><body><div class="sheet">
 <svg width="0" height="0" style="position:absolute"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
@@ -28,7 +30,7 @@ main{position:absolute;top:150mm;left:28mm;right:28mm;bottom:92mm;display:flex;f
 <svg class="bg" viewBox="0 0 300 600">
 <defs><filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .07 0"/></filter>
 <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#fffdf7" stop-opacity="0"/><stop offset="1" stop-color="#e9dcc0" stop-opacity=".55"/></radialGradient></defs>
-<rect width="300" height="600" fill="#fffdf7"/><rect width="300" height="600" filter="url(#paper)"/><rect width="300" height="600" fill="url(#vig)"/>
+<rect width="300" height="600" fill="#fbf5e6"/><rect width="300" height="600" filter="url(#paper)"/><rect width="300" height="600" fill="url(#vig)"/>
 <g fill="none" stroke="#1f2f57"><rect x="12" y="12" width="276" height="576" stroke-width="1.6"/><rect x="16" y="16" width="268" height="568" stroke-width=".45"/></g>
 <g stroke="#c49a45" stroke-width=".35" fill="none"><rect x="18.5" y="18.5" width="263" height="563"/></g>
 <g transform="translate(14 14)">
@@ -57,7 +59,7 @@ main{position:absolute;top:150mm;left:28mm;right:28mm;bottom:92mm;display:flex;f
 <rect x="-12.24" y="-12.24" width="24.48" height="24.48" fill="#1f2f57" stroke="#c49a45" stroke-width=".5" transform="rotate(45)"/>
 <rect x="-10.0368" y="-10.0368" width="20.0736" height="20.0736" fill="none" stroke="#c49a45" stroke-width=".25"/>
 <rect x="-10.0368" y="-10.0368" width="20.0736" height="20.0736" fill="none" stroke="#c49a45" stroke-width=".25" transform="rotate(45)"/>
-<circle r="6.732000000000001" fill="#1f2f57" stroke="#c49a45" stroke-width=".35"/><path transform="scale(0.85)" d="M0 5 C-7 0 -6 -5 -3 -5 C-1.5 -5 0 -3.6 0 -2.6 C0 -3.6 1.5 -5 3 -5 C6 -5 7 0 0 5Z" fill="#c49a45"/></g>
+<circle r="6.732000000000001" fill="#1f2f57" stroke="#c49a45" stroke-width=".35"/><g transform="scale(1.0625)" fill="#c49a45"><rect x="-3.4" y="-3.4" width="6.8" height="6.8"/><rect x="-3.4" y="-3.4" width="6.8" height="6.8" transform="rotate(45)"/><circle r="1.6" fill="#1f2f57"/><circle r=".7"/></g></g>
 <g><path d="M95.0 132 H146 M154 132 H205.0" stroke="#c49a45" stroke-width=".6"/>
 <path d="M146 132 L150 129 L154 132 L150 135Z" fill="#1f2f57"/><path d="M147.6 132 L150 130.4 L152.4 132 L150 133.6Z" fill="#c49a45"/>
 <circle cx="95.0" cy="132" r=".9" fill="#c49a45"/><circle cx="205.0" cy="132" r=".9" fill="#c49a45"/></g>
@@ -69,7 +71,7 @@ main{position:absolute;top:150mm;left:28mm;right:28mm;bottom:92mm;display:flex;f
 <rect x="-5.76" y="-5.76" width="11.52" height="11.52" fill="#1f2f57" stroke="#c49a45" stroke-width=".5" transform="rotate(45)"/>
 <rect x="-4.723199999999999" y="-4.723199999999999" width="9.446399999999999" height="9.446399999999999" fill="none" stroke="#c49a45" stroke-width=".25"/>
 <rect x="-4.723199999999999" y="-4.723199999999999" width="9.446399999999999" height="9.446399999999999" fill="none" stroke="#c49a45" stroke-width=".25" transform="rotate(45)"/>
-<circle r="3.168" fill="#1f2f57" stroke="#c49a45" stroke-width=".35"/><path transform="scale(0.42)" d="M0 5 C-7 0 -6 -5 -3 -5 C-1.5 -5 0 -3.6 0 -2.6 C0 -3.6 1.5 -5 3 -5 C6 -5 7 0 0 5Z" fill="#c49a45"/></g>
+<circle r="3.168" fill="#1f2f57" stroke="#c49a45" stroke-width=".35"/><g transform="scale(0.525)" fill="#c49a45"><rect x="-3.4" y="-3.4" width="6.8" height="6.8"/><rect x="-3.4" y="-3.4" width="6.8" height="6.8" transform="rotate(45)"/><circle r="1.6" fill="#1f2f57"/><circle r=".7"/></g></g>
 </svg>
 <header><h1>مهجة الفؤاد</h1></header>
 <main>
@@ -123,7 +125,7 @@ document.fonts.ready.then(()=>{
   const lastPerWord=pos.filter((p,i)=>{const nx=pos[i+1]; return nx===undefined||ch.slice(p,nx).includes(' ');}); const order=lastPerWord.reverse(); const cnt=new Map(pos.map(p=>[p,0]));
   let k=0, guard=0;
   const render=()=>{ let o=''; ch.forEach((c,i)=>{ if(cnt.has(i)) o+='\u0640'.repeat(cnt.get(i)); o+=c; }); t.textContent=o; };
-  while(t.getBoundingClientRect().width < W-2 && guard++<400){
+  while(false && guard++<400){
     const p=order[k++%order.length]; cnt.set(p,cnt.get(p)+1); render();
     if(t.getBoundingClientRect().width > W+1){ cnt.set(p,cnt.get(p)-1); render(); break; }
   }
