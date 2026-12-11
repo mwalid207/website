@@ -5,6 +5,7 @@
 @font-face{font-family:Ruqaa;src:url(fonts/ArefRuqaa-Regular.ttf)}
 @font-face{font-family:Ruqaa;font-weight:700;src:url(fonts/ArefRuqaa-Bold.ttf)}
 @font-face{font-family:Lateef;src:url(fonts/Lateef-Medium.ttf)}
+@font-face{font-family:Lateef;font-weight:700;src:url(fonts/Lateef-Bold.ttf)}
 @font-face{font-family:Kufi;src:url(fonts/ReemKufi.ttf);font-weight:400 700}
 @page{size:300mm 600mm;margin:0}
 *{box-sizing:border-box;margin:0}
@@ -17,6 +18,10 @@ main{position:absolute;top:130mm;left:23mm;right:23mm;bottom:82mm;display:flex;f
 .bayt{display:flex;align-items:center;justify-content:center;font-size:28pt;line-height:1.2;color:#2a1a0e}
 .s{display:block;flex:1;text-align:right;white-space:nowrap}
 .mid{flex:none;width:20mm}
+.gold{font-weight:700;font-size:1.1em;color:#c8952e;
+ background:linear-gradient(180deg,#f6dc8c 0%,#e2b04a 35%,#b07c1e 70%,#7c5310 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.35px #6f4a0c;
+ text-shadow:0 0 5px rgba(255,214,120,.75),0 0 14px rgba(240,188,74,.65),0 0 32px rgba(232,172,52,.5)}
 </style></head><body><div class="sheet">
 <svg width="0" height="0" style="position:absolute"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
@@ -98,7 +103,7 @@ main{position:absolute;top:130mm;left:23mm;right:23mm;bottom:82mm;display:flex;f
 <div class="bayt"><span class="s"><span class="t">يا من صبركم علينا طويلٌ</span></span><span class="mid"></span><span class="s"><span class="t">ودعمكم لنا كثيرُ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">الخطو إليكم خطو جليل</span></span><span class="mid"></span><span class="s"><span class="t">كم كنت ضال وانتهى إليكم المصير</span></span></div>
 <div class="bayt"><span class="s"><span class="t">لا أٌريدكم إلا في حلالِ</span></span><span class="mid"></span><span class="s"><span class="t">وغيرٌ الحلالَ لا أريدُ</span></span></div>
-<div class="bayt"><span class="s"><span class="t">مذٌ حلَّ نوركم روحي</span></span><span class="mid"></span><span class="s"><span class="t">والتسنيمٌ حلَّ فيها وزال العناء المزيدُ</span></span></div>
+<div class="bayt"><span class="s"><span class="t">مذٌ حلَّ نوركم روحي</span></span><span class="mid"></span><span class="s"><span class="t">و<span class="gold">التسنيمٌ</span> حلَّ فيها وزال العناء المزيدُ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">أنتم نجوم سمائي</span></span><span class="mid"></span><span class="s"><span class="t">وسراجها المٌضيئ</span></span></div>
 <div class="bayt"><span class="s"><span class="t">نجاحكم فخري</span></span><span class="mid"></span><span class="s"><span class="t">أمالكم أملي</span></span></div>
 <div class="bayt"><span class="s"><span class="t">وشاح حياتي ابتسامة روحي</span></span><span class="mid"></span><span class="s"><span class="t">عضد ظهري ومِشكاة دربي</span></span></div>
@@ -124,7 +129,10 @@ document.fonts.ready.then(()=>{
   // one site per word: its last joint
   const sites=pos.filter((p,i)=>{const nx=pos[i+1];return nx===undefined||ch.slice(p,nx).includes(' ');}).reverse();
   const cnt=new Map(sites.map(p=>[p,0]));
-  const render=()=>{let o='';ch.forEach((c,i)=>{if(cnt.has(i))o+='ـ'.repeat(cnt.get(i));o+=c;});t.textContent=o;};
+  const gsp=t.querySelector('.gold'); let gs=-1,ge=-1;
+  if(gsp){gs=[...t.textContent.slice(0,t.textContent.indexOf(gsp.textContent))].length; ge=gs+[...gsp.textContent].length;}
+  const esc=c=>c==='<'?'&lt;':c==='&'?'&amp;':c;
+  const render=()=>{let o='';ch.forEach((c,i)=>{if(i===gs)o+='<span class="gold">';if(cnt.has(i)&&i!==gs)o+='ـ'.repeat(cnt.get(i));o+=esc(c);if(i===ge-1)o+='</span>';});t.innerHTML=o;};
   const w=()=>t.getBoundingClientRect().width;
   const spaces=ch.filter(c=>c===' ').length;
   const em=parseFloat(getComputedStyle(t).fontSize), MAXGAP=0.55*em;
